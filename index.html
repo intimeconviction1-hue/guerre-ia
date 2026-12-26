@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GUERRE IA</title><meta name="description" content="GUERRE IA : incarnez un dirigeant, négociez et décidez au cœur des grandes crises historiques."><meta name="game-version" content="22.0"><meta name="theme-color" content="#09110f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GUERRE IA"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GUERRE IA</title><meta name="claude:search" content="Jeu de stratégie de crise historique : on incarne un dirigeant pendant les grandes crises de 1914 à 1995 et on décide tour après tour. Dépêches sur papier d’archives, photographies d’époque, jauges d’escalade et duels à deux joueurs. Serious game, simulation diplomatique."><meta name="description" content="GUERRE IA : incarnez un dirigeant, négociez et décidez au cœur des grandes crises historiques."><meta name="game-version" content="23.0"><meta name="theme-color" content="#0c1110"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GUERRE IA"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
 <title>GUERRE IA</title>
 <style>
 /* Feuille consolidée V18 : couches V12 à V17 fusionnées dans leur ordre d’origine ; règles jamais appliquées retirées après mesure de couverture sur trois tailles d’écran. */
@@ -752,10 +752,135 @@ button:hover,.mode:hover,.crise:hover,.choice:hover,.campbtns button:hover{trans
 .vj-voix{margin:5px 0 0;font-size:13.5px;opacity:.85}.vj-voix span{font:11px var(--mono);opacity:.75;margin-left:4px}
 .vecu-after{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--v17-line);font-family:var(--display);font-style:italic;font-size:17px;line-height:1.6}
 @media (max-width:640px){.depeche .date{padding-right:124px}.depeche .vecu-lieu{font-size:14.5px}.vecu-voix blockquote{font-size:15px}}
+
+/* V23 · Couche premium : encre, papier, rouge de tampon ; titres en Newsreader */
+:root{--serif:"Newsreader",Georgia,"Times New Roman",serif;--display:var(--serif);--p-bg:#0c1110;--p-panel:#131a18;--p-panel2:#1a2320;--p-line:rgba(236,230,216,.12);--p-line2:rgba(236,230,216,.24);--p-ink:#ece6d8;--p-mute:#a7aea6;--p-red:#e2513a;--p-reddk:#a3301f;--brass:#e2513a;--brass2:#ee7660;--brassdk:#a3301f;--v16-accent:#e2513a;--ink:#ece6d8;--muted:#a7aea6}
+body{background:radial-gradient(1100px 520px at 70% -8%,rgba(236,230,216,.06),transparent 70%),var(--p-bg);color:var(--p-ink)}
+::selection{background:var(--p-red);color:#fff}
+.logo{font-family:"Big Shoulders Stencil Display",Impact,"Arial Narrow",sans-serif;text-shadow:none}
+/* titres */
+.crise h3,.depeche h2,.dhead h1,.handoff h2,.intro h1,.outcome h3,.section-intro h3,.v16-sectionheading h2,.v17-introcard h1,.v17-playhero h1,.verdict h2,.v16-command strong,.v17-commandpanel strong,.rhead h1,.debrief h3,.panel.vecu-fin h3{font-family:var(--serif);text-transform:none;letter-spacing:-.012em;font-weight:600;line-height:1.06}
+.v17-playhero h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.02em}
+.v16-sectionheading h2{font-size:clamp(32px,3.6vw,46px);letter-spacing:-.02em}
+.crise h3{font-size:30px;line-height:1.04;margin-top:2px}
+.verdict h2{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.02em}
+.section-intro h3{font-size:26px}
+.outcome h3{font-size:26px;color:var(--p-ink)}
+.year,.dialtxt strong,.scoreline strong,.rnum,.step-label,.v17-tile b{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums}
+/* étiquettes : casse normale, sans espacement */
+.kicker,.v17-playkicker,.v17-playstats span,.v17-tile span,.v17-timechip span,.v16-sectionheading .v16-overline,.dfacts dt,.dialtxt span:last-child,.v17-introcard .kicker,.v17-ribbontitle,.v17-minihead,.unl,.v16-command .v16-index,.panel h3,.side .panel h3,header.top .kicker,.intro .kicker,.histbox .kicker,.ignore .kicker{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.kicker,.v17-playstats span,.v17-timechip span,.dfacts dt,.panel h3,.side .panel h3,.v16-sectionheading .v16-overline,.v17-ribbontitle{color:var(--p-mute)}
+.v17-playkicker,.histbox .kicker,.intro .kicker,header.top .kicker{color:var(--p-red)}
+.panel h3,.side .panel h3{font-size:15px;color:var(--p-ink);margin-bottom:14px}
+.chip{font:600 13px/1.3 var(--body);text-transform:none;letter-spacing:0;border:0;background:none;padding:0;color:var(--p-mute);border-radius:0}
+.chip+.chip::before{content:"·";margin-right:6px}
+.chip.hist{color:var(--p-ink)}
+.crise .v17-scene-label{display:none}
+/* surfaces */
+.panel,.side .panel,.cabinet,.outcome,.mstatus,.ux-status,.v16-playinghead,.v16-guidance,.section-intro{background:var(--p-panel);border:1px solid var(--p-line);border-radius:12px;box-shadow:none}
+.crise{background:var(--p-panel);border:1px solid var(--p-line);border-radius:14px;content-visibility:visible;contain-intrinsic-size:none}
+.crises>.crise{content-visibility:visible}
+.crise:hover{border-color:var(--p-line2)}
+.crise .dek{margin:8px 0 2px;font:400 17px/1.5 var(--serif);color:#d3d6cf}
+.crise .year{color:rgba(236,230,216,.10)}
+.crise .campbtns button{background:transparent;border:0;border-top:1px solid var(--p-line);border-radius:0;padding:12px 2px}
+.crise .campbtns button:hover{background:rgba(236,230,216,.04)}
+.crise .campbtns button b,.campbtns button b{font:600 15px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--p-ink)}
+.crise .campbtns button span{color:var(--p-mute)}
+/* boutons */
+.primary,.outcome .primary,.v17-cta,.v16-anchor{background:var(--p-ink);color:#111614;border:1px solid var(--p-ink);border-radius:8px;box-shadow:none;font-weight:700;letter-spacing:0}
+.primary:hover,.v17-cta:hover{background:#fff}
+.v17-ghost,.ghost,.linkbtn{border-radius:8px}
+.v17-ghost,.ghost{border:1px solid var(--p-line2);background:transparent;color:var(--p-ink)}
+.mode{background:transparent}
+.mode b{font:600 20px/1.2 var(--serif);text-transform:none;letter-spacing:0;color:var(--p-ink)}
+.mode.on{background:var(--p-panel2);box-shadow:inset 0 -2px 0 var(--p-red);outline:0;border-color:var(--p-line2)}
+.mode.on b{color:var(--p-ink)}
+.track i.done{background:var(--p-reddk)}.track i.now{background:var(--p-red)}
+.v17-timechip{border:1px solid var(--p-line);background:var(--p-panel);border-radius:10px}
+.v17-timechip b{font:600 16px/1.25 var(--serif)}
+.v17-timechip:hover{border-color:var(--p-line2)}
+/* décisions */
+.choice,.choices .choice{background:var(--p-panel);border:1px solid var(--p-line);border-radius:12px;box-shadow:none}
+.choice::before{display:none}
+.choice b,.choices .choice b{font:600 20px/1.3 var(--serif);text-transform:none;letter-spacing:-.005em;color:var(--p-ink)}
+.choice span{font-size:15px;line-height:1.55;color:#c2c7bf}
+.choice b::before,.choices .choice b::before{border:1px solid var(--p-line2);background:transparent;color:var(--p-ink);font:600 13px var(--body)}
+.choice:hover:not(:disabled){border-color:var(--p-line2);background:var(--p-panel2);box-shadow:none}
+.choice.picked{border-color:var(--p-red);background:var(--p-panel2);box-shadow:inset 3px 0 0 var(--p-red)}
+.choice.unlocked{border-color:var(--p-red);border-style:dashed}
+/* dépêche */
+.depeche h2{font-size:clamp(30px,3.2vw,42px);color:#1c160e;letter-spacing:-.015em}
+.depeche>p:not([class]){font:400 19px/1.6 var(--serif);color:#251d12}
+.depeche .date{letter-spacing:1.5px}
+.depeche .vecu-lieu{font:italic 400 18px/1.55 var(--serif);color:#3a2c18}
+.depeche .vecu-lieu span{font:600 13px/1.4 var(--body);font-style:normal;letter-spacing:0;text-transform:none;color:#8e2a1b}
+.depeche .vecu-climat{font:600 14px/1.5 var(--body);color:#7d2416}
+.histbox p,.lesson,.ignore p{font-size:16px;line-height:1.65}
+.vecu-voix blockquote{font:italic 400 19px/1.55 var(--serif)}
+.vecu-voix figcaption,.vj-date{font:500 13px/1.4 var(--body);letter-spacing:0;opacity:.8}
+.vecu-voix{background:rgba(236,230,216,.04);border-color:var(--p-line)}
+.vecu-carnet textarea{font:italic 400 17px/1.5 var(--serif)}
+.vecu-after{font:italic 400 21px/1.55 var(--serif)}
+.vj-note{font:italic 400 17px/1.5 var(--serif)}
+.vecu-journal li::before{border-color:var(--p-line2);color:var(--p-ink);font-family:var(--body)}
+/* accueil */
+.p-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,4vw,60px);align-items:center;padding:clamp(18px,3vw,44px) 0 clamp(28px,4vw,56px)}
+.p-eyebrow{margin:0;font:600 15px/1.4 var(--body);color:var(--p-red)}
+.p-hero h1{margin:12px 0 20px;font:600 clamp(42px,5.4vw,76px)/1.01 var(--serif);letter-spacing:-.025em;color:var(--p-ink)}
+.p-lede{margin:0;max-width:54ch;font:400 19px/1.6 var(--serif);color:#d2d6ce}
+.p-hero .v17-heroactions{margin-top:26px}
+.p-facts{margin:22px 0 0;font-size:14px;color:var(--p-mute)}
+.p-photo{margin:0}
+.p-print{aspect-ratio:4/3;border-radius:6px;background:var(--photo-layer,#222);box-shadow:0 40px 80px -40px #000,0 0 0 1px rgba(236,230,216,.12)}
+.p-photo figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--p-mute);max-width:60ch}
+.rules{background:var(--p-panel);border-color:var(--p-line)}
+.rules b{font:600 19px/1.25 var(--serif)}
+.resume{border-color:var(--p-red)}
+@media (max-width:760px){.p-hero{grid-template-columns:1fr;padding-top:6px}.p-photo{order:-1}.p-print{aspect-ratio:16/10}.p-hero h1{font-size:clamp(38px,11vw,52px)}.p-lede{font-size:17.5px}.crise h3{font-size:27px}.choice b,.choices .choice b{font-size:18px}.depeche>p:not([class]){font-size:17.5px}}
+
+/* V23 · retouches */
+:root{--ochre:#d6a64f}
+header.top .kicker{color:var(--p-mute)}
+.ux-status{background:transparent;border:0;border-radius:0;padding:4px 0;font:500 13px var(--body)}
+.ux-status strong{font-weight:600}
+.v16-guidance{border-left:1px solid var(--p-line)}
+.v16-guidance b{font:600 14px var(--body);color:var(--p-ink);text-transform:none;letter-spacing:0}
+.step-label{border:1px solid var(--p-line2);background:transparent;color:var(--p-ink);font-size:17px;border-radius:50%}
+.v17-playhero{border-color:var(--p-line)}
+.panel h3,.side .panel h3,.debrief h3,.panel.vecu-fin h3{font:600 21px/1.2 var(--serif);letter-spacing:-.01em;color:var(--p-ink);text-transform:none}
+.verdict,.scoreline,.scoreline div{font-family:var(--body)}
+.verdict .date{font-family:var(--body)!important;letter-spacing:.3px!important;text-transform:none!important;font-size:13px!important}
+.verdict>p{font:italic 400 21px/1.5 var(--serif)!important}
+.epilogue{background:var(--p-panel);border:1px solid var(--p-reddk)}
+.epilogue p,.dctx p{font:400 19px/1.6 var(--serif)}
+.epilogue .why{font:600 14px/1.5 var(--body);color:var(--p-red)}
+.epilogue small,.epilogue .note{font:400 13px/1.5 var(--body)}
+.vj-voix span,.log .h,.cmp .k,.weigh b,.cp,.delta,.hint,.campbtns em,.gauge .row strong,.neg blockquote{font-family:var(--body);letter-spacing:0}
+.gauge .row strong{font-variant-numeric:tabular-nums}
+.vecu-journal b{font:600 18px/1.35 var(--serif)}
+.chip.hist{color:var(--p-ink);background:none}
+.campbtns button{padding-right:34px!important}
+.duelcard{border-color:var(--p-line)!important;background:var(--p-panel)!important}
+.dturn{background:var(--p-panel2);border-color:var(--p-line2)}
+.adv .av{color:var(--p-ink)}
+.cabmsg,.aibtn,.linkbtn{color:var(--p-red)}
+.resume{color:var(--p-ink);background:var(--p-panel)}
+.histbox{background:rgba(236,230,216,.04);border-left-color:var(--p-red)}
+@media (min-width:900px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.v17-playstats small{display:none}
+.v17-stat b{font-size:16px;line-height:1.35}
+.mstatus{font-family:var(--body);letter-spacing:0}
+@media (max-width:760px){.v17-playstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v17-stat{padding:10px 12px}.v17-stat b{font-size:14.5px}.v17-stat:nth-child(3){grid-column:1/-1}.v17-stat:nth-child(4){display:none}.v16-guidance{display:block}.v16-guidance b{display:block;margin-bottom:4px}.v17-playhero h1{font-size:clamp(32px,9vw,44px)}}
+
+.rsec h2{font:600 25px/1.2 var(--serif);letter-spacing:-.01em;text-transform:none}
+.dturn .kicker{margin-right:10px}
+.rcol b{font:600 19px/1.3 var(--serif)}
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Special+Elite&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
 
 
 <div class="wrap">
@@ -1435,7 +1560,7 @@ function gaugeHTML(){
   if(S.mode==='brouillard')return Object.keys(G).filter(k=>k!=='e').map(k=>{const v=S.g[k],lo=Math.max(0,v-12),hi=Math.min(100,v+12);
     return `<div class="gauge ${k==='e'?'danger':''}"><div class="row"><span>${G[k]}</span><strong>${zone(v)}</strong></div><div class="bar"><i style="width:${hi}%;opacity:.35;margin-left:0${k==='e'?'':';background:var(--muted)'}"></i></div><small>Estimation entre ${lo} et ${hi}</small></div>`}).join('');
   return Object.keys(G).filter(k=>k!=='e').map(k=>{const v=S.g[k],d=S.last?S.last.fx[k]||0:0;
-    return `<div class="gauge ${k==='e'?'danger':''}"><div class="row"><span>${G[k]}</span><strong>${v}${d?` <small class="${(k==='e'?-d:d)>0?'up':'down'}">${d>0?'+':''}${d}</small>`:''}</strong></div><div class="bar"><i style="width:${v}%${k==='e'?'':';background:'+(v<30?'var(--alarm)':v<55?'var(--brass)':'var(--calm)')}"></i></div>${k==='e'?'<small>À 100, la guerre éclate.</small>':k==='s'?'<small>À 0, vous êtes renversé.</small>':''}</div>`}).join('');
+    return `<div class="gauge ${k==='e'?'danger':''}"><div class="row"><span>${G[k]}</span><strong>${v}${d?` <small class="${(k==='e'?-d:d)>0?'up':'down'}">${d>0?'+':''}${d}</small>`:''}</strong></div><div class="bar"><i style="width:${v}%${k==='e'?'':';background:'+(v<30?'var(--alarm)':v<55?'var(--ochre)':'var(--calm)')}"></i></div>${k==='e'?'<small>À 100, la guerre éclate.</small>':k==='s'?'<small>À 0, vous êtes renversé.</small>':''}</div>`}).join('');
 }
 function briefing(){
   const s=sc(),N=s.neg;$('#homeBtn').hidden=false;
@@ -1461,7 +1586,7 @@ function dialHTML(){
   const lab=v<25?'Calme':v<45?'Tension':v<65?'Crise':v<85?'Alerte':'Bord du gouffre';
   const arc=(f,t,c)=>{const p=x=>{const an=(-90+x*1.8)*Math.PI/180;return[cx+r*Math.sin(an),cy-r*Math.cos(an)]};const[a1,b1]=p(f),[a2,b2]=p(t);return `<path d="M${a1.toFixed(1)} ${b1.toFixed(1)} A${r} ${r} 0 0 1 ${a2.toFixed(1)} ${b2.toFixed(1)}" stroke="${c}" stroke-width="12" fill="none"/>`};
   const nx=cx+(r-14)*Math.sin(a),ny=cy-(r-14)*Math.cos(a);
-  return `<div class="dial" role="img" aria-label="Escalade : ${fog?lab:v+' sur 100, '+lab}"><svg viewBox="0 0 220 114">${arc(0,25,'var(--calm)')}${arc(25,45,'#8fae6a')}${arc(45,65,'var(--brass)')}${arc(65,85,'#d9823f')}${arc(85,100,'var(--alarm)')}
+  return `<div class="dial" role="img" aria-label="Escalade : ${fog?lab:v+' sur 100, '+lab}"><svg viewBox="0 0 220 114">${arc(0,25,'var(--calm)')}${arc(25,45,'#8fae6a')}${arc(45,65,'var(--ochre)')}${arc(65,85,'#d9823f')}${arc(85,100,'var(--alarm)')}
     ${fog?`<path d="M${cx} ${cy} L${(cx+(r+6)*Math.sin(a-0.21)).toFixed(1)} ${(cy-(r+6)*Math.cos(a-0.21)).toFixed(1)} A${r+6} ${r+6} 0 0 1 ${(cx+(r+6)*Math.sin(a+0.21)).toFixed(1)} ${(cy-(r+6)*Math.cos(a+0.21)).toFixed(1)} Z" fill="var(--ink)" opacity=".18"/>`:`<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`}
     <circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/></svg>
     <div class="dialtxt"><span class="kicker">Escalade</span><strong class="${v>=65?'down':''}">${fog?lab:v}</strong><span>${fog?'estimation':lab}</span></div></div>`;
@@ -1485,14 +1610,15 @@ function rulesPage(){$('#homeBtn').hidden=true;
   <div class="actions"><button class="primary" id="rulesBtn2">${S&&!S.done?'Retour à la partie':'Choisir une crise'}</button></div>
   </article>`;}
 function v17theme(id){return String(id||'crise').toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+const GDEK={'1914':'Un attentat à Sarajevo, un mois de télégrammes, et l’Europe entière bascule dans la guerre.',munich:'Hitler réclame les Sudètes. Paris et Londres doivent choisir entre la paix et leur allié.',berlin:'Staline coupe les routes de Berlin-Ouest. Plus de deux millions d’habitants, quelques semaines de vivres.',suez:'Nasser nationalise le canal. Paris, Londres et Israël préparent en secret une expédition.',cuba:'Des missiles soviétiques à moins de 150 km des côtes américaines. Treize jours au bord de la guerre nucléaire.',kippour:'L’Égypte et la Syrie attaquent le jour du Grand Pardon. Les deux superpuissances entrent dans la partie.',archer:'1983 : Moscou se demande si un exercice de l’OTAN ne cache pas une véritable attaque nucléaire.',dayton:'Après Srebrenica, Washington veut arracher la paix en Bosnie, dans une base militaire de l’Ohio.',orion:'Un détroit fermé, deux nations voisines, un cyclone. Un monde fictif, des dilemmes bien réels.'};
 function campCard(s,best){const m=SCEN.filter(x=>x.grp===s.grp), key=v17theme(s.grp||s.id);
-  return `<div class="crise camps" data-theme="${key}" data-crise="${key}"><div class="v17-scene" aria-hidden="true"><span class="v17-scene-label">${s.hist?'Crise historique':'Théâtre fictif'}</span></div><div class="chips"><span class="chip ${s.hist?'hist':''}">${s.hist?'Histoire réelle':'Monde fictif'}</span><span class="chip">${m.length} camps</span></div><div class="year">${META[s.id].y<3000?Math.floor(META[s.id].y):'An 0'}</div><h3>${esc(s.title)}</h3><div>Une même crise, plusieurs perspectives. Choisissez votre dirigeant et défendez ses intérêts.</div><div class="campbtns">${m.map(x=>`<button data-start="${x.id}"><b>${esc(x.camp)}</b><span>${esc((r=>r.charAt(0).toUpperCase()+r.slice(1))(x.role.replace(/^Vous êtes /,'').replace(/\.$/,'')))}</span>${best[x.id]?`<em>Meilleur : ${best[x.id]}</em>`:''}</button>`).join('')}</div></div>`}
+  return `<div class="crise camps" data-theme="${key}" data-crise="${key}"><div class="v17-scene" aria-hidden="true"><span class="v17-scene-label">${s.hist?'Crise historique':'Théâtre fictif'}</span></div><div class="chips"><span class="chip ${s.hist?'hist':''}">${s.hist?'Histoire réelle':'Monde fictif'}</span><span class="chip">${m.length} camps</span></div><div class="year">${META[s.id].y<3000?Math.floor(META[s.id].y):'An 0'}</div><h3>${esc(s.title)}</h3><p class="dek">${esc(GDEK[s.grp]||'')}</p><div class="campbtns">${m.map(x=>`<button data-start="${x.id}"><b>${esc(x.camp)}</b><span>${esc((r=>r.charAt(0).toUpperCase()+r.slice(1))(x.role.replace(/^Vous êtes /,'').replace(/\.$/,'')))}</span>${best[x.id]?`<em>Meilleur : ${best[x.id]}</em>`:''}</button>`).join('')}</div></div>`}
 function home(){
   const best=loadBest();$('#homeBtn').hidden=true;
   const crises=SCEN.filter((s,i,a)=>!s.grp||a.findIndex(x=>(x.grp||x.id)===(s.grp||s.id))===i).sort((a,b)=>(META[a.id]?.y||9999)-(META[b.id]?.y||9999));
-  $('#app').innerHTML=`<div class="v17-home"><div class="v17-hero"><section class="intro v17-introcard"><div class="kicker">Centre de commandement · simulation stratégique</div><h1>Décidez sous pression. Négociez au bord du gouffre.</h1><p>GUERRE IA met en scène les crises où l’histoire aurait pu basculer. Jouez un dirigeant, affrontez des intérêts opposés, consultez vos conseillers, négociez, et assumez le poids de chaque décision.</p><div class="v17-heroactions"><a href="#v16-crises" class="v17-cta">Entrer dans les dossiers</a><a href="#v17-frise" class="v17-ghost">Parcourir la chronologie</a></div></section><aside class="v16-command v17-commandpanel"><div><span class="v16-index">Procédure d’engagement</span><strong>Choisir. Résister. Assumer.</strong></div><ol class="v16-steps"><li><b>01</b>Sélectionner une crise ou un duel</li><li><b>02</b>Incarner un camp et définir votre mode</li><li><b>03</b>Décider tour après tour, puis affronter le bilan</li></ol><p>Une même crise peut être jouée depuis plusieurs camps. Les repères historiques restent indiqués ; les conséquences, elles, dépendent de vos choix.</p><a href="#v16-crises" class="v16-anchor">Ouvrir les archives ↓</a></aside></div>
+  $('#app').innerHTML=`<div class="v17-home"><section class="p-hero"><div class="p-copy"><h1>Décidez sous pression. Négociez au bord du gouffre.</h1><p class="p-lede">Vous êtes à la place de ceux qui ont tenu le monde entre leurs mains : Kennedy, Golda Meir, Nasser, Daladier. Consultez vos conseillers, négociez, tranchez. L’histoire jugera vos choix des années plus tard.</p><div class="v17-heroactions"><a href="#v16-crises" class="v17-cta">Choisir une crise</a><a href="#v17-frise" class="v17-ghost">Parcourir la chronologie</a></div><p class="p-facts">${new Set(SCEN.map(s=>s.grp||s.id)).size} crises · ${SCEN.length} dirigeants jouables · ${Object.keys(DUELS||{}).length||2} duels à deux joueurs · sauvegarde automatique</p></div><figure class="p-photo" data-theme="berlin"><div class="p-print" role="img" aria-label="Un avion du pont aérien survole une foule à Berlin-Ouest, 1948"></div><figcaption>Berlin-Ouest, 1948. Un avion du pont aérien approche de Tempelhof sous les yeux des habitants. Photo US Air Force, domaine public.</figcaption></figure></section>
   ${(()=>{const g=loadGame();return g?`<button class="resume" id="resumeBtn">Reprendre la partie en cours : ${esc(SCEN.find(x=>x.id===g.id).title)}, tour ${g.t+1} sur 5</button>`:''})()}
-  <div class="v17-metrics"><article class="v17-tile"><span>Dossiers</span><b>${new Set(SCEN.map(s=>s.grp||s.id)).size}</b><small>crises historiques et théâtres fictifs</small></article><article class="v17-tile"><span>Rôles</span><b>${SCEN.length}</b><small>dirigeants jouables en mode solo</small></article><article class="v17-tile"><span>Duels</span><b>${Object.keys(DUELS||{}).length||2}</b><small>crises affrontées à deux ou contre l’ordinateur</small></article><article class="v17-tile"><span>Sauvegarde</span><b>Auto</b><small>progression et duels repris depuis votre navigateur</small></article></div>
+  
   <div class="v17-ribbonwrap" id="v17-frise"><div class="v17-ribbontitle">Frise des crises · accès direct</div><div class="v17-timeline">${crises.map(s=>`<button class="v17-timechip" data-jump="${v17theme(s.grp||s.id)}"><span>${META[s.id].y<3000?Math.floor(META[s.id].y):'Futur'}</span><b>${esc(s.title)}</b></button>`).join('')}</div></div>
   <div class="modes" role="radiogroup" aria-label="Difficulté">${Object.entries(MODES).map(([k,m])=>`<button class="mode ${MODE===k?'on':''}" role="radio" aria-checked="${MODE===k}" data-mode="${k}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
   <div class="v16-sectionheading" id="v16-crises"><div><span class="v16-overline">Archives · théâtres d’opérations</span><h2>Choisissez votre crise</h2><p>Une situation historique. Plusieurs dirigeants. Des intérêts inconciliables. Deux duels sont proposés en tête de liste.</p></div><span class="chip">${crises.length} dossiers</span></div><div class="crises">${crises.map(s=>s.grp?campCard(s,best):`<button class="crise" data-theme="${v17theme(s.grp||s.id)}" data-crise="${v17theme(s.grp||s.id)}" data-start="${s.id}"><div class="v17-scene" aria-hidden="true"><span class="v17-scene-label">${s.hist?'Crise historique':'Simulation'}</span></div><div class="chips"><span class="chip ${s.hist?'hist':''}">${s.hist?'Histoire réelle':'Monde fictif'}</span><span class="chip">5 tours</span></div>${META[s.id].y<3000?`<div class="year">${Math.floor(META[s.id].y)}</div>`:'<div class="year">An 0</div>'}<h3>${esc(s.title)}</h3><div>${esc(s.pitch)}</div><div class="role"><b>${esc(s.role)}</b></div>${best[s.id]?`<div class="best">Meilleur score : ${best[s.id]} / 100</div>`:''}</button>`).join('')}</div>
@@ -1537,7 +1663,7 @@ dayton:{t:[['Les colonnes de l’offensive passent devant chez nous. Les voisins
 orion:{t:[['Les chalutiers restent à quai. Pas de pêche, pas de paye.','Un pêcheur, côte nord'],['Les patrouilleurs sont sortis cette nuit. Mon mari est à bord du deuxième.','Une femme de marin, Port-Aster']],a:[['Le prix du riz a baissé ce matin.','Une marchande, marché de Borée'],['Les cargos repassent, on les voit depuis la jetée. Les enfants leur font signe.','Une institutrice, Port-Aster']],c:[['L’hôpital n’a plus d’oxygène. Les bateaux de livraison sont bloqués au détroit.','Un médecin, Borée'],['Le cyclone a tout pris. Les secours ne peuvent venir que par la mer, et la mer est fermée.','Un maire de village, archipel du sud']],n:[['Les deux télévisions montrent le même détroit, avec deux histoires différentes.','Un étudiant, Port-Aster'],['Mon cousin vit de l’autre côté. On s’appelle chaque soir pour savoir si on est encore amis.','Une vendeuse, frontière']]}
 };
 const VECU_FIN={'Paix durable':'Des années plus tard, on vous demandera ce que vous avez ressenti ces jours-là. Vous parlerez de la fatigue, et de ceux qui ne sont pas morts.','Fermeté payante':'On vous reprochera longtemps votre dureté. Ceux qui sont nés après la crise ne sauront jamais ce qu’elle leur a coûté, ni ce qu’elle leur a épargné.','Paix fragile':'Le soir, vous rangez le dossier sans le fermer tout à fait. Vous savez qu’il reviendra.','Paix illusoire':'La foule vous applaudit. Vous souriez, et vous pensez déjà à la prochaine fois.','Crise ouverte':'Rien n’est fini. Demain matin, le même dossier sera sur votre bureau, plus épais.','Vous êtes renversé':'Vous quittez votre bureau avec un carton. Le planton vous salue encore, par habitude.','La guerre a éclaté':'Les télégrammes ne parlent plus de diplomatie mais de pertes. Vous les lisez un par un, et vous signez.'};
-function voixKey(fx,war){const c=fx.c||0,e=fx.e||0,k=fx.k||0;return ((war||c<=-6)?'c':e>=6?'t':(e<=-6||k>=8)?'a':'n')+(S.t>=3?1:0)}
+function voixKey(fx,war){const c=fx.c||0,e=fx.e||0,k=fx.k||0;const cat=((war||c<=-6)?'c':e>=6?'t':(e<=-6||k>=8)?'a':'n');const used=k=>(S.log||[]).some(l=>l.vk===k);let i=S.t>=3?1:0;if(used(cat+i)){if(i===1&&!used(cat+0))i=0;else return ''}return cat+i}
 function voixGet(vk){const V=VOIX[sc().grp||S.id];if(!V||!vk)return null;const a=V[vk[0]];return a?a[+vk.slice(1)%a.length]:null}
 function voixHTML(vk){const v=voixGet(vk);return v?`<figure class="vecu-voix"><div class="kicker">Pendant ce temps, loin des salles de crise</div><blockquote>« ${esc(v[0])} »</blockquote><figcaption>${esc(v[1])}</figcaption></figure>`:''}
 function climat(){const g=S.g,out=[];
@@ -1566,7 +1692,7 @@ function play(){
   <div class="game"><section>
     <article class="depeche" data-turn="${S.t}"><div class="stamp">${s.hist?'TRÈS SECRET':'FICTION'}</div><div class="date">${s.camp?esc(s.camp)+' · ':''}${esc(turn.date)} · Tour ${S.t+1} / ${s.turns.length}</div><h2>${esc(turn.head)}</h2>${SCENE[S.id]&&SCENE[S.id][S.t]?`<p class="vecu-lieu"><span>Vous y êtes</span>${esc(SCENE[S.id][S.t])}</p>`:''}<p>${esc(turn.text)}</p>${(()=>{const cl=climat();return cl.length?`<p class="vecu-climat">${cl.map(esc).join(' ')}</p>`:''})()}</article>
     ${S.driftMsg&&!L?`<div class="driftnote">Vos décisions passées pèsent encore : ${Object.keys(S.driftMsg).map(k=>G[k]+' '+(fogMode?(S.driftMsg[k]>0?'en hausse':'en baisse'):(S.driftMsg[k]>0?'+':'')+S.driftMsg[k])).join(', ')}.</div>`:''}
-    <div class="v16-guidance"><b>● ORDRE DU JOUR</b><span>Consultez vos conseillers ou votre cabinet, puis choisissez une option stratégique. Les décisions engagent la suite de la crise.</span></div>
+    <div class="v16-guidance"><b>Ordre du jour</b><span>Consultez vos conseillers ou votre cabinet, puis choisissez une option stratégique. Les décisions engagent la suite de la crise.</span></div>
     ${cabinetHTML()}
     ${negHTML(s)}
     <div class="section-intro"><div><h3><span class="step-label">${S.t+1}</span>Votre décision</h3><p>${S.picked===null?"Choisissez une stratégie. Les conséquences sont irréversibles pour ce tour.":"Décision enregistrée. Analysez les conséquences ci-dessous."}</p></div><span class="chip">${vis.length} options</span></div>
@@ -1830,7 +1956,7 @@ function applyRound(){const R=DUEL.rounds[D.r],a=R.us[D.pick.us],b=R.su[D.pick.s
   D.log.push({us:a,su:b,r,pk:{us:pa.kd,su:pb.kd}});if(D.e>=100)D.over='war';else if(D.us.s<=0||D.su.s<=0)D.over='fall'}
 function duelNext(){if(D.over||D.r===DUEL.rounds.length-1){D.phase='end'}else{D.r++;D.pick={us:null,su:null};D.phase=D.ai?'choose-'+(D.ai==='us'?'su':'us'):'choose-us'}render();window.scrollTo({top:0})}
 function sideBars(){return ['us','su'].map(s=>`<div class="dside"><div class="kicker">${DUEL.sides[s].camp}</div><b>${DUEL.sides[s].name}</b>
-  <div class="gauge"><div class="row"><span>Position</span><strong>${D[s].p}</strong></div><div class="bar"><i style="width:${D[s].p}%;background:var(--brass)"></i></div></div>
+  <div class="gauge"><div class="row"><span>Position</span><strong>${D[s].p}</strong></div><div class="bar"><i style="width:${D[s].p}%;background:var(--ochre)"></i></div></div>
   <div class="gauge"><div class="row"><span>Soutien intérieur</span><strong>${D[s].s}</strong></div><div class="bar"><i style="width:${D[s].s}%;background:${D[s].s<30?'var(--alarm)':'var(--calm)'}"></i></div></div></div>`).join('')}
 function duelInstruments(){const prev=S;S={g:{e:D.e},mode:'chef'};let dial;try{dial=dialHTML()}finally{S=prev}
   return `<aside class="side"><div class="panel"><h3>Escalade commune</h3>${dial}<div class="gauge"><div class="row"><span>Confiance mutuelle</span><strong>${D.k}</strong></div><div class="bar"><i style="width:${D.k}%;background:var(--calm)"></i></div></div></div><div class="panel dsides">${sideBars()}</div></aside>`}
@@ -1862,7 +1988,7 @@ function duelRender(){saveDuel();$('#homeBtn').hidden=false;const R=DUEL.rounds[
     <section class="epilogue"><div class="kicker">Épilogue</div><p>${esc(duelEpilogue())}</p></section>
     <section class="panel"><h3>Ce qu’il faut retenir</h3><p class="lesson">${esc(DUEL.lesson)}</p></section>
     <div class="actions"><button class="primary" id="dAgain">Rejouer le duel</button><button class="ghost" id="backBtn">Retour à l’accueil</button></div></div>`}}
-function duelCard(){const sv=loadDuel();return Object.values(DUELS).sort((a,b)=>a.year-b.year).map(X=>`<div class="crise duelcard" data-theme="duel-${X.id}" data-crise="duel-${X.id}"><div class="v17-scene" aria-hidden="true"><span class="v17-scene-label">Mode duel</span></div><div class="chips"><span class="chip hist">Mode Duel</span><span class="chip">${X.sides.us.name} contre ${X.sides.su.name}</span></div><div class="year">${X.year}</div><h3>${X.cardTitle}</h3>${sv&&sv.id===X.id?`<button class="resume" id="dResume">Reprendre le duel en cours : manche ${sv.r+1} sur 5</button>`:''}<div>${X.cardText}</div>
+function duelCard(){const sv=loadDuel();return Object.values(DUELS).sort((a,b)=>a.year-b.year).map(X=>`<div class="crise duelcard" data-theme="duel-${X.id}" data-crise="duel-${X.id}"><div class="v17-scene" aria-hidden="true"><span class="v17-scene-label">Mode duel</span></div><div class="chips"><span class="chip hist">Mode Duel</span><span class="chip">${X.sides.us.name} contre ${X.sides.su.name}</span></div><div class="year">${X.year}</div><h3>${X.cardTitle}</h3>${sv&&sv.id===X.id?`<button class="resume" id="dResume">Reprendre le duel en cours : manche ${sv.r+1} sur 5</button>`:''}<p class="dek">${X.cardText}</p>
   <div class="campbtns"><button data-duel="${X.id}:hot"><b>Deux joueurs</b><span>Sur le même écran, chacun son tour</span></button><button data-duel="${X.id}:vs-us"><b>Contre l’ordinateur, en ${X.sides.us.name}</b><span>Un adversaire automatisé joue ${X.sides.su.name}</span></button><button data-duel="${X.id}:vs-su"><b>Contre l’ordinateur, en ${X.sides.su.name}</b><span>Un adversaire automatisé joue ${X.sides.us.name}</span></button></div></div>`).join('')}
 {const _home=home;home=function(){_home();const g=document.querySelector('.crises');if(g)g.insertAdjacentHTML('afterbegin',duelCard())};
  const _render=render;render=function(){if(D&&VIEW!=='rules'){DUEL=DUELS[D.id]||DUELS.cuba;return duelRender()}return _render()};}
